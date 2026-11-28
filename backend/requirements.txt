@@ -4,3 +4,9 @@ yfinance
 pandas
 numpy
 scipy
+
+# Notebook d analyse
+matplotlib
+seaborn
+ipykernel
+nbconvert
