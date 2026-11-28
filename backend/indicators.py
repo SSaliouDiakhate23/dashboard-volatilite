@@ -34,9 +34,19 @@ def niveau(percentile: float) -> str:
     """Traduit un percentile en niveau lisible pour le gérant."""
     if percentile >= SEUIL_EXTREME:
         return "Extrême"
+    if percentile >= SEUIL_EXTREME - 5:
+        return "Élevé, proche d'Extrême"
     if percentile >= SEUIL_ELEVE:
         return "Élevé"
     return "Normal"
+
+
+def beta(rend_action: pd.Series, rend_indice: pd.Series) -> float:
+    """Variation moyenne de l'action (en %) quand l'indice varie de 1 %.
+
+    Pente de la droite de régression : covariance / variance de l'indice.
+    """
+    return float(rend_action.cov(rend_indice) / rend_indice.var())
 
 
 def calculer_indicateurs(prix: pd.DataFrame) -> pd.DataFrame:
