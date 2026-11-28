@@ -181,13 +181,13 @@ export default function App() {
                   <span><i className="zone" />Épisodes au-dessus du P95</span>
                 </div>
                 <ResponsiveContainer width="100%" height={petitEcran ? 240 : 330}>
-                  <LineChart data={serie} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <LineChart data={serie} margin={{ top: 8, right: 72, left: 0, bottom: 0 }}>
                     <CartesianGrid vertical={false} stroke="var(--grille)" />
                     {episodes
                       .filter((e) => e.fin >= debutPeriode)
                       .map((e) => (
                         <ReferenceArea key={e.debut} x1={e.debut < debutPeriode ? debutPeriode : e.debut} x2={e.fin}
-                          fill="var(--extreme)" fillOpacity={0.08} ifOverflow="hidden" />
+                          fill="var(--zone)" fillOpacity={1} ifOverflow="hidden" />
                       ))}
                     <XAxis dataKey="date" tickFormatter={moisAn} minTickGap={48} tickLine={false} axisLine={false}
                       tick={{ fontSize: 11 }} />
@@ -195,9 +195,9 @@ export default function App() {
                       tick={{ fontSize: 11, fontFamily: "IBM Plex Mono" }} />
                     <Tooltip content={<Infobulle format={(v) => pct(v)} />} />
                     <ReferenceLine y={r.seuil_eleve} stroke="var(--eleve)" strokeDasharray="3 3"
-                      label={{ value: `P75 · ${pct(r.seuil_eleve, 0)}`, position: "insideTopLeft", fill: "var(--eleve)", fontSize: 10 }} />
+                      label={{ value: `P75 · ${pct(r.seuil_eleve, 0)}`, position: "right", fill: "var(--eleve)", fontSize: 10 }} />
                     <ReferenceLine y={r.seuil_extreme} stroke="var(--extreme)" strokeDasharray="3 3"
-                      label={{ value: `P95 · ${pct(r.seuil_extreme, 0)}`, position: "insideTopLeft", fill: "var(--extreme)", fontSize: 10 }} />
+                      label={{ value: `P95 · ${pct(r.seuil_extreme, 0)}`, position: "right", fill: "var(--extreme)", fontSize: 10 }} />
                     <Line type="linear" dataKey="vol_action" name={r.action} stroke="var(--principal)"
                       strokeWidth={1.6} dot={false} isAnimationActive={false} />
                     <Line type="linear" dataKey="vol_dax" name="DAX" stroke="var(--dax)"

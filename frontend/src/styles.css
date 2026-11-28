@@ -13,6 +13,7 @@
   --normal: #2e7d4f;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sur-principal: #ffffff;
+  --zone: #fbe4e1;
   --bordure-bandeau: transparent;
 }
 
@@ -31,6 +32,7 @@
   --extreme: #f0705f;
   --normal: #4cc38a;
   --sur-principal: #0d1117;
+  --zone: #4a2326;
   --bordure-bandeau: #30363d;
 }
 
@@ -44,7 +46,7 @@ body {
   font-size: 13px;
 }
 
-.nombre { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.nombre { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Bandeau */
 .bandeau { background: var(--nuit); color: #fff; padding: 12px 24px; border-bottom: 1px solid var(--bordure-bandeau); display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
@@ -58,12 +60,12 @@ body {
 
 .contenu { max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 12px; }
 
-.panneau { background: var(--panneau); border: 1px solid var(--bordure); border-radius: 2px; min-width: 0; }
+.panneau { background: var(--panneau); border: 1px solid var(--bordure); border-radius: 2px; min-width: 0; overflow-x: auto; }
 .panneau-titre { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--bordure); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texte-doux); }
 .panneau-corps { padding: 12px; }
 
 /* Ligne de chiffres */
-.chiffres { display: grid; grid-template-columns: repeat(7, 1fr); }
+.chiffres { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .chiffre { padding: 10px 14px; border-right: 1px solid var(--bordure); }
 .chiffre:last-child { border-right: 0; }
 .chiffre .libelle { color: var(--texte-doux); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -99,16 +101,16 @@ td.droite, th.droite { text-align: right; }
 .legende { display: flex; gap: 16px; font-size: 11px; color: var(--texte-doux); margin-bottom: 6px; }
 .legende span { display: inline-flex; align-items: center; gap: 6px; }
 .legende i { display: inline-block; width: 14px; height: 2px; }
-.legende i.zone { height: 10px; width: 12px; background: var(--extreme); opacity: 0.15; }
+.legende i.zone { height: 10px; width: 12px; background: var(--zone); }
 
 .theme { margin-left: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid #6d84a6; color: #ffffff; font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; }
 .theme:hover { background: rgba(255, 255, 255, 0.16); }
 
 @media (max-width: 1000px) {
-  .chiffres { grid-template-columns: repeat(4, 1fr); }
+  .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .chiffre:nth-child(4) { border-right: 0; }
   .chiffre:nth-child(-n+4) { border-bottom: 1px solid var(--bordure); }
-  .grille { grid-template-columns: 1fr; }
+  .grille { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -116,7 +118,7 @@ td.droite, th.droite { text-align: right; }
   .bandeau .cours { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 8px 12px; }
   .theme { margin-left: auto; }
   .contenu { padding: 12px 12px 24px; }
-  .chiffres { grid-template-columns: repeat(2, 1fr); }
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chiffre { border-right: 0; border-bottom: 1px solid var(--bordure); }
   .chiffre:nth-child(odd) { border-right: 1px solid var(--bordure); }
   .chiffre .valeur { font-size: 17px; }
@@ -124,4 +126,6 @@ td.droite, th.droite { text-align: right; }
   .legende { flex-wrap: wrap; gap: 6px 12px; }
   .conclusion { font-size: 13px; }
   th, td { padding: 6px 8px; }
+  td.nombre { white-space: normal; }
+  .chiffre .libelle { overflow-wrap: anywhere; }
 }
