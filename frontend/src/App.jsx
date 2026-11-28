@@ -73,6 +73,16 @@ export default function App() {
   const [donnees, setDonnees] = useState(null);
   const [erreur, setErreur] = useState(null);
   const [periode, setPeriode] = useState("Max");
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
+
+  // Applique le thème et le mémorise pour la prochaine visite
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     fetch(API)
@@ -117,6 +127,9 @@ export default function App() {
             {variation >= 0 ? "+" : ""}{pct(variation, 2)}
           </span>
           <span className="meta">Clôture du {dateFr(r.date)} · {r.source}</span>
+          <button className="theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? "Mode clair" : "Mode sombre"}
+          </button>
         </div>
       </header>
 
@@ -162,7 +175,7 @@ export default function App() {
                 </div>
                 <ResponsiveContainer width="100%" height={330}>
                   <LineChart data={serie} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="#edf0f4" />
+                    <CartesianGrid vertical={false} stroke="var(--grille)" />
                     {episodes
                       .filter((e) => e.fin >= debutPeriode)
                       .map((e) => (
@@ -192,7 +205,7 @@ export default function App() {
               <div className="panneau-corps">
                 <ResponsiveContainer width="100%" height={200}>
                   <AreaChart data={serie} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="#edf0f4" />
+                    <CartesianGrid vertical={false} stroke="var(--grille)" />
                     <XAxis dataKey="date" tickFormatter={moisAn} minTickGap={48} tickLine={false} axisLine={false}
                       tick={{ fontSize: 11 }} />
                     <YAxis tickLine={false} axisLine={false} width={50} domain={["auto", "auto"]}

@@ -1,5 +1,6 @@
 :root {
-  --fond: #eef1f5;
+  --fond: #ffffff;
+  --grille: #edf0f4;
   --panneau: #ffffff;
   --bordure: #d5dbe3;
   --texte: #14213d;
@@ -11,6 +12,22 @@
   --extreme: #c0392b;
   --normal: #2e7d4f;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Mode sombre */
+[data-theme="dark"] {
+  --fond: #0d1117;
+  --panneau: #161b22;
+  --bordure: #30363d;
+  --grille: #21262d;
+  --texte: #e6edf3;
+  --texte-doux: #8b949e;
+  --nuit: #0b1f3a;
+  --principal: #6ea8fe;
+  --dax: #6e7681;
+  --eleve: #e3a33b;
+  --extreme: #f0705f;
+  --normal: #4cc38a;
 }
 
 * { box-sizing: border-box; }
@@ -61,7 +78,7 @@ body {
 
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; color: var(--texte-doux); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 6px 12px; border-bottom: 1px solid var(--bordure); }
-td { padding: 6px 12px; border-bottom: 1px solid #edf0f4; }
+td { padding: 6px 12px; border-bottom: 1px solid var(--grille); }
 tr:last-child td { border-bottom: 0; }
 td.droite, th.droite { text-align: right; }
 .ok { color: var(--normal); font-weight: 600; }
@@ -83,3 +100,6 @@ td.droite, th.droite { text-align: right; }
 .legende span { display: inline-flex; align-items: center; gap: 6px; }
 .legende i { display: inline-block; width: 14px; height: 2px; }
 .legende i.zone { height: 10px; width: 12px; background: var(--extreme); opacity: 0.15; }
+
+.theme { margin-left: 8px; background: transparent; border: 1px solid #3b5170; color: #c8d6ea; font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; }
+.theme:hover { border-color: #9fb3cf; }
