@@ -1,0 +1,85 @@
+:root {
+  --fond: #eef1f5;
+  --panneau: #ffffff;
+  --bordure: #d5dbe3;
+  --texte: #14213d;
+  --texte-doux: #5c6b80;
+  --nuit: #0b1f3a;
+  --principal: #1f4e8c;
+  --dax: #9aa7b8;
+  --eleve: #c27c0e;
+  --extreme: #c0392b;
+  --normal: #2e7d4f;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.nombre { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Bandeau */
+.bandeau { background: var(--nuit); color: #fff; padding: 12px 24px; display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.bandeau .titre { font-size: 15px; font-weight: 600; }
+.bandeau .titre span { color: #9fb3cf; font-weight: 400; margin-left: 8px; }
+.bandeau .cours { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
+.bandeau .prix { font-family: var(--mono); font-size: 18px; font-weight: 500; }
+.hausse { color: #5ccf8b; }
+.baisse { color: #ff7a6b; }
+.bandeau .meta { color: #9fb3cf; font-size: 12px; }
+
+.contenu { max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 12px; }
+
+.panneau { background: var(--panneau); border: 1px solid var(--bordure); border-radius: 2px; min-width: 0; }
+.panneau-titre { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--bordure); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texte-doux); }
+.panneau-corps { padding: 12px; }
+
+/* Ligne de chiffres */
+.chiffres { display: grid; grid-template-columns: repeat(7, 1fr); }
+.chiffre { padding: 10px 14px; border-right: 1px solid var(--bordure); }
+.chiffre:last-child { border-right: 0; }
+.chiffre .libelle { color: var(--texte-doux); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+.chiffre .valeur { font-family: var(--mono); font-size: 20px; font-weight: 500; margin-top: 4px; }
+
+.statut { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; margin-top: 6px; }
+.statut::before { content: ""; width: 9px; height: 9px; background: currentColor; }
+
+.periodes { display: flex; border: 1px solid var(--bordure); }
+.periodes button { border: 0; border-right: 1px solid var(--bordure); background: var(--panneau); padding: 3px 10px; font: inherit; font-size: 11px; color: var(--texte-doux); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.periodes button:last-child { border-right: 0; }
+.periodes button.actif { background: var(--nuit); color: #fff; }
+
+.grille { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; }
+.colonne { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; color: var(--texte-doux); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 6px 12px; border-bottom: 1px solid var(--bordure); }
+td { padding: 6px 12px; border-bottom: 1px solid #edf0f4; }
+tr:last-child td { border-bottom: 0; }
+td.droite, th.droite { text-align: right; }
+.ok { color: var(--normal); font-weight: 600; }
+
+.infobulle { background: var(--panneau); border: 1px solid var(--bordure); padding: 6px 10px; font-size: 12px; }
+.infobulle .date { font-weight: 600; margin-bottom: 2px; }
+
+.pied { color: var(--texte-doux); font-size: 11px; }
+.message { text-align: center; padding: 64px 24px; color: var(--texte-doux); }
+.message.erreur { color: var(--extreme); }
+
+@media (max-width: 1000px) {
+  .chiffres { grid-template-columns: repeat(4, 1fr); }
+  .grille { grid-template-columns: 1fr; }
+}
+
+.conclusion { padding: 10px 14px; border-left: 3px solid var(--principal); font-size: 14px; }
+.legende { display: flex; gap: 16px; font-size: 11px; color: var(--texte-doux); margin-bottom: 6px; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { display: inline-block; width: 14px; height: 2px; }
+.legende i.zone { height: 10px; width: 12px; background: var(--extreme); opacity: 0.15; }
