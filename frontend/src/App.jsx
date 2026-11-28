@@ -157,7 +157,7 @@ export default function App() {
           Volatilité de <strong>{pct(r.vol_action, 0)}</strong>, plus haute que <strong>{r.percentile} %</strong> des séances
           depuis 2020 et <strong>{nombre(r.vol_action / r.vol_dax, 1)} fois</strong> celle du DAX :{" "}
           {r.vol_action / r.vol_dax >= 2
-            ? "le risque vient du titre lui-même."
+            ? "l'écart vient surtout du titre."
             : "l'agitation concerne l'ensemble du marché."}
         </section>
 

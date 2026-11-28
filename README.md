@@ -14,11 +14,11 @@ Outil web permettant à un gérant de portefeuille d'analyser la volatilité d'u
 | Volatilité sur 20 séances (annualisée) | **77 %** |
 | Position dans l'historique depuis 2020 | **94e percentile** : niveau *Élevé, proche d'Extrême* |
 | Volatilité médiane depuis 2020 | 41 % |
-| Volatilité du DAX | 23 % |
+| Volatilité du DAX | 23 % (médiane depuis 2020 : 14 %) |
 | Bêta / DAX | 1,40 |
 | Corrélation des rendements / DAX | 0,47 |
 
-La volatilité actuelle est 3,3 fois celle du DAX : la période agitée est **propre au titre** et non au marché. Les pics historiques (140 à 160 %) correspondent aux crises de juin et octobre 2023, liées aux problèmes de qualité des éoliennes de Siemens Gamesa.
+Le DAX est lui aussi plus agité que d'habitude (23 % contre 14 % en médiane), mais la volatilité de l'action est 3,3 fois la sienne : l'écart vient **surtout du titre**. Les pics historiques (140 à 160 %) correspondent aux crises de juin et octobre 2023, liées aux problèmes de qualité des éoliennes de Siemens Gamesa.
 
 ## Fonctionnalités
 
@@ -49,7 +49,7 @@ Le rapport complet est disponible dans [`docs/rapport.pdf`](docs/rapport.pdf). L
 - Rendement journalier : `(prix du jour − prix de la veille) / prix de la veille`
 - Volatilité : écart-type des 20 derniers rendements × √252 (252 séances par an)
 - Percentile : part des séances passées où la volatilité était plus basse qu'aujourd'hui
-- Niveaux : *Normal* sous le P75, *Élevé* à partir du P75, *Extrême* à partir du P95
+- Niveaux : *Normal* sous le P75, *Élevé* du P75 au P89, *Élevé, proche d'Extrême* du P90 au P94, *Extrême* à partir du P95
 
 ## Architecture
 

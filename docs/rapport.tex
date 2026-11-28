@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Ce rapport présente un outil d'analyse de la volatilité de l'action Siemens Energy (\texttt{ENR.DE}) destiné à un gérant de portefeuille. La volatilité est mesurée chaque jour sur 20 séances, puis située dans son historique depuis l'introduction en bourse de septembre 2020. Au 27 novembre 2026, elle atteint \textbf{77\,\%}, un niveau supérieur à celui de \textbf{94\,\%} des séances observées et \textbf{3,3 fois} celui du DAX : le titre traverse une période inhabituellement risquée, propre à l'entreprise plutôt qu'au marché.
+Ce rapport présente un outil d'analyse de la volatilité de l'action Siemens Energy (\texttt{ENR.DE}) destiné à un gérant de portefeuille. La volatilité est mesurée chaque jour sur 20 séances, puis située dans son historique depuis l'introduction en bourse de septembre 2020. Au 27 novembre 2026, elle atteint \textbf{77\,\%}, un niveau supérieur à celui de \textbf{94\,\%} des séances observées et \textbf{3,3 fois} celui du DAX : le titre traverse une période inhabituellement risquée, qui tient surtout à l'entreprise même si le marché est lui aussi plus agité que d'habitude.
 \end{abstract}
 
 \tableofcontents
@@ -90,7 +90,7 @@ Les prix sont ajustés des dividendes : le jour du versement, le prix baisse mé
 \caption{Prix de clôture ajusté de Siemens Energy}
 \end{figure}
 
-Le prix passe d'environ 22\,€ en 2020 à près de 190\,€ fin 2025, puis revient vers 119\,€ fin novembre 2026, avec un creux marqué en 2023. Le prix seul ne renseigne pas sur le risque : ce sont ses variations quotidiennes qu'il faut étudier.
+Le prix passe d'environ 22\,€ en 2020 à un plus haut de 187,62\,€ le 24/04/2026, puis revient vers 119\,€ fin novembre 2026, avec un creux marqué en 2023. Le prix seul ne renseigne pas sur le risque : ce sont ses variations quotidiennes qu'il faut étudier.
 
 \begin{figure}[H]
 \centering
@@ -158,10 +158,10 @@ Pour situer la volatilité actuelle, on calcule son \textbf{percentile} : la par
 \toprule
 \textbf{Percentile} & \textbf{Niveau} & \textbf{Seuil de volatilité} \\
 \midrule
-moins de 75 & Normal & moins de 51\,\% \\
-de 75 à 89 & Élevé & 51\,\% à 78\,\% \\
-de 90 à 94 & Élevé, proche d'Extrême & \\
-95 et plus & Extrême & 78\,\% et plus \\
+moins de 75 & Normal & moins de 50,8\,\% \\
+de 75 à 89 & Élevé & de 50,8\,\% à 68,9\,\% \\
+de 90 à 94 & Élevé, proche d'Extrême & de 68,9\,\% à 78,3\,\% \\
+95 et plus & Extrême & 78,3\,\% et plus \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -174,7 +174,7 @@ de 90 à 94 & Élevé, proche d'Extrême & \\
 \caption{Volatilité sur 20 séances de Siemens Energy et du DAX, avec les seuils P75 et P95}
 \end{figure}
 
-En temps normal, la volatilité de Siemens Energy se situe autour de \textbf{41\,\%} (médiane), contre environ 15 à 20\,\% pour le DAX. Plusieurs épisodes dépassent le seuil Extrême :
+En temps normal, la volatilité de Siemens Energy se situe autour de \textbf{41\,\%} (médiane), contre environ \textbf{14\,\%} pour le DAX (médiane). Plusieurs épisodes dépassent le seuil Extrême :
 
 \begin{table}[H]
 \centering
@@ -203,7 +203,7 @@ Au 27/11/2026, la volatilité est de \textbf{77\,\%} :
   \item \textbf{1,9 fois} sa valeur habituelle (41\,\%) ;
   \item \textbf{3,3 fois} celle du DAX (23\,\%).
 \end{itemize}
-Le marché restant relativement calme, l'agitation actuelle est \textbf{propre au titre}. Pour le gérant, cela peut justifier de réduire la taille de la position ou de suivre de près les prochaines publications de l'entreprise.
+Le DAX est lui aussi plus agité que d'habitude (23\,\% contre 14\,\% en médiane, soit son 88\textsuperscript{e} percentile), mais l'écart vient \textbf{surtout du titre} : sa volatilité est 3,3 fois celle de l'indice. Pour le gérant, cela peut justifier de réduire la taille de la position ou de suivre de près les prochaines publications de l'entreprise.
 
 % =====================================================================
 \section{Le dashboard}
