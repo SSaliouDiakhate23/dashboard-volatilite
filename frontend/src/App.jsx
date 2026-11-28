@@ -78,6 +78,13 @@ export default function App() {
     (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
   );
 
+  const [petitEcran, setPetitEcran] = useState(window.innerWidth < 640);
+  useEffect(() => {
+    const redimensionner = () => setPetitEcran(window.innerWidth < 640);
+    window.addEventListener("resize", redimensionner);
+    return () => window.removeEventListener("resize", redimensionner);
+  }, []);
+
   // Applique le thème et le mémorise pour la prochaine visite
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -173,7 +180,7 @@ export default function App() {
                   <span><i style={{ background: "var(--dax)" }} />DAX</span>
                   <span><i className="zone" />Épisodes au-dessus du P95</span>
                 </div>
-                <ResponsiveContainer width="100%" height={330}>
+                <ResponsiveContainer width="100%" height={petitEcran ? 240 : 330}>
                   <LineChart data={serie} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <CartesianGrid vertical={false} stroke="var(--grille)" />
                     {episodes
@@ -203,7 +210,7 @@ export default function App() {
             <section className="panneau">
               <div className="panneau-titre">Cours de clôture ajusté (€)</div>
               <div className="panneau-corps">
-                <ResponsiveContainer width="100%" height={200}>
+                <ResponsiveContainer width="100%" height={petitEcran ? 170 : 200}>
                   <AreaChart data={serie} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <CartesianGrid vertical={false} stroke="var(--grille)" />
                     <XAxis dataKey="date" tickFormatter={moisAn} minTickGap={48} tickLine={false} axisLine={false}

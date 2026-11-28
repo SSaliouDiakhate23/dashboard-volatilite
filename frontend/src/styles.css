@@ -12,6 +12,8 @@
   --extreme: #c0392b;
   --normal: #2e7d4f;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sur-principal: #ffffff;
+  --bordure-bandeau: transparent;
 }
 
 /* Mode sombre */
@@ -28,6 +30,8 @@
   --eleve: #e3a33b;
   --extreme: #f0705f;
   --normal: #4cc38a;
+  --sur-principal: #0d1117;
+  --bordure-bandeau: #30363d;
 }
 
 * { box-sizing: border-box; }
@@ -43,14 +47,14 @@ body {
 .nombre { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 /* Bandeau */
-.bandeau { background: var(--nuit); color: #fff; padding: 12px 24px; display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.bandeau { background: var(--nuit); color: #fff; padding: 12px 24px; border-bottom: 1px solid var(--bordure-bandeau); display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
 .bandeau .titre { font-size: 15px; font-weight: 600; }
-.bandeau .titre span { color: #9fb3cf; font-weight: 400; margin-left: 8px; }
+.bandeau .titre span { color: #c3d1e6; font-weight: 400; margin-left: 8px; }
 .bandeau .cours { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
 .bandeau .prix { font-family: var(--mono); font-size: 18px; font-weight: 500; }
-.hausse { color: #5ccf8b; }
-.baisse { color: #ff7a6b; }
-.bandeau .meta { color: #9fb3cf; font-size: 12px; }
+.hausse { color: #6fe3a1; }
+.baisse { color: #ff8f82; }
+.bandeau .meta { color: #c3d1e6; font-size: 12px; }
 
 .contenu { max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 12px; }
 
@@ -71,7 +75,7 @@ body {
 .periodes { display: flex; border: 1px solid var(--bordure); }
 .periodes button { border: 0; border-right: 1px solid var(--bordure); background: var(--panneau); padding: 3px 10px; font: inherit; font-size: 11px; color: var(--texte-doux); cursor: pointer; text-transform: none; letter-spacing: 0; }
 .periodes button:last-child { border-right: 0; }
-.periodes button.actif { background: var(--nuit); color: #fff; }
+.periodes button.actif { background: var(--principal); color: var(--sur-principal); }
 
 .grille { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; }
 .colonne { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -90,10 +94,6 @@ td.droite, th.droite { text-align: right; }
 .message { text-align: center; padding: 64px 24px; color: var(--texte-doux); }
 .message.erreur { color: var(--extreme); }
 
-@media (max-width: 1000px) {
-  .chiffres { grid-template-columns: repeat(4, 1fr); }
-  .grille { grid-template-columns: 1fr; }
-}
 
 .conclusion { padding: 10px 14px; border-left: 3px solid var(--principal); font-size: 14px; }
 .legende { display: flex; gap: 16px; font-size: 11px; color: var(--texte-doux); margin-bottom: 6px; }
@@ -101,5 +101,27 @@ td.droite, th.droite { text-align: right; }
 .legende i { display: inline-block; width: 14px; height: 2px; }
 .legende i.zone { height: 10px; width: 12px; background: var(--extreme); opacity: 0.15; }
 
-.theme { margin-left: 8px; background: transparent; border: 1px solid #3b5170; color: #c8d6ea; font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; }
-.theme:hover { border-color: #9fb3cf; }
+.theme { margin-left: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid #6d84a6; color: #ffffff; font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; }
+.theme:hover { background: rgba(255, 255, 255, 0.16); }
+
+@media (max-width: 1000px) {
+  .chiffres { grid-template-columns: repeat(4, 1fr); }
+  .chiffre:nth-child(4) { border-right: 0; }
+  .chiffre:nth-child(-n+4) { border-bottom: 1px solid var(--bordure); }
+  .grille { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .bandeau { padding: 10px 16px; gap: 8px; }
+  .bandeau .cours { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 8px 12px; }
+  .theme { margin-left: auto; }
+  .contenu { padding: 12px 12px 24px; }
+  .chiffres { grid-template-columns: repeat(2, 1fr); }
+  .chiffre { border-right: 0; border-bottom: 1px solid var(--bordure); }
+  .chiffre:nth-child(odd) { border-right: 1px solid var(--bordure); }
+  .chiffre .valeur { font-size: 17px; }
+  .panneau-titre { flex-wrap: wrap; gap: 8px; }
+  .legende { flex-wrap: wrap; gap: 6px 12px; }
+  .conclusion { font-size: 13px; }
+  th, td { padding: 6px 8px; }
+}
