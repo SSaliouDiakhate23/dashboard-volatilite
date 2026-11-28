@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=principal,urlcolor=principal]{hyperref}
+
+\definecolor{principal}{HTML}{1F4E8C}
+\titleformat{\section}{\Large\bfseries\color{principal}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\graphicspath{{figures/}{captures/}}
+
+\title{\color{principal}\textbf{Analyse de la volatilité de Siemens Energy}\\[4pt]
+\large Dashboard d'aide à la décision pour la gestion actions}
+\author{Serigne Saliou Mbacke DIAKHATE}
+\date{Novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ce rapport présente un outil d'analyse de la volatilité de l'action Siemens Energy (\texttt{ENR.DE}) destiné à un gérant de portefeuille. La volatilité est mesurée chaque jour sur 20 séances, puis située dans son historique depuis l'introduction en bourse de septembre 2020. Au 27 novembre 2026, elle atteint \textbf{77\,\%}, un niveau supérieur à celui de \textbf{94\,\%} des séances observées et \textbf{3,3 fois} celui du DAX : le titre traverse une période inhabituellement risquée, propre à l'entreprise plutôt qu'au marché.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Contexte et objectif}
+
+L'équipe de gestion actions souhaite un outil simple pour analyser la volatilité d'un titre coté. Le dashboard doit permettre de comprendre rapidement :
+\begin{enumerate}
+  \item comment le niveau de volatilité a évolué ;
+  \item si la situation actuelle paraît particulière par rapport à l'historique.
+\end{enumerate}
+
+\textbf{Le titre étudié.} Siemens Energy est issue de la scission de Siemens AG et cotée à Francfort depuis le 28 septembre 2020. Ses activités couvrent les turbines à gaz, les réseaux électriques et l'éolien (filiale Siemens Gamesa). Le titre a connu en 2023 des chutes très brutales liées aux problèmes de qualité des éoliennes de Siemens Gamesa, ce qui en fait un bon cas d'étude de la volatilité.
+
+\textbf{La référence.} Le titre est comparé au DAX, l'indice des 40 plus grandes entreprises allemandes, afin de distinguer ce qui relève de l'entreprise de ce qui relève du marché.
+
+\textbf{Définitions.}
+\begin{itemize}
+  \item \textbf{Rendement journalier} : variation relative du prix d'une séance à la suivante.
+  \item \textbf{Volatilité} : amplitude de ces variations, mesurée par l'écart-type des rendements et exprimée sur un an.
+  \item Pour un gérant, la volatilité est une mesure du \textbf{risque} du titre : elle sert notamment à dimensionner une position.
+\end{itemize}
+
+% =====================================================================
+\section{Données}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Quoi} & Prix de clôture quotidiens de Siemens Energy et du DAX, ajustés des dividendes \\
+\textbf{Quand} & Du 29/09/2020 au 27/11/2026, soit 1\,572 séances \\
+\textbf{Où} & Yahoo Finance (place de Francfort, Xetra) \\
+\textbf{Comment} & Librairie Python \texttt{yfinance} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les prix sont ajustés des dividendes : le jour du versement, le prix baisse mécaniquement du montant versé sans perte pour l'actionnaire, et cette baisse ne doit pas être comptée comme une variation de marché.
+
+\textbf{Contrôle qualité.} Aucune valeur manquante ni date en double. Les écarts de plus d'un jour entre deux séances correspondent aux week-ends et aux jours fériés boursiers : la série est complète. Deux séances présentent une variation de plus de 30\,\% (23/06/2023 et 26/10/2023) ; elles correspondent à des événements réels et sont conservées.
+
+\textbf{Limite.} \texttt{yfinance} n'est pas une API officielle. En production, une source professionnelle (Bloomberg, Refinitiv) serait préférable.
+
+% =====================================================================
+\section{Analyse exploratoire}
+
+\subsection{Prix et rendements}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{01_prix.png}
+\caption{Prix de clôture ajusté de Siemens Energy}
+\end{figure}
+
+Le prix passe d'environ 22\,€ en 2020 à près de 190\,€ fin 2025, puis revient vers 119\,€ fin novembre 2026, avec un creux marqué en 2023. Le prix seul ne renseigne pas sur le risque : ce sont ses variations quotidiennes qu'il faut étudier.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{02_rendements.png}
+\caption{Distribution des rendements journaliers}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Rendement journalier moyen & +0,16\,\% \\
+Écart-type journalier & 3,20\,\% \\
+Pire séance & $-$37,3\,\% (23/06/2023) \\
+Deuxième pire séance & $-$35,5\,\% (26/10/2023) \\
+Meilleure séance & +18,9\,\% (13/11/2024) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le rendement moyen est proche de zéro, mais l'écart-type de 3,2\,\% par jour traduit un titre très agité. Quelques séances extrêmes se détachent nettement.
+
+\subsection{Comparaison avec le DAX}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{03_base100.png}
+\caption{Évolution comparée de Siemens Energy et du DAX (base 100)}
+\end{figure}
+
+Siemens Energy a beaucoup plus progressé que le DAX, mais avec des variations bien plus fortes : l'écart-type journalier de l'action (3,20\,\%) est environ trois fois celui de l'indice (1,07\,\%).
+
+\subsection{Test d'hypothèse : lien avec le marché}
+
+On teste l'existence d'une corrélation linéaire entre les rendements journaliers de l'action et ceux du DAX (test de Pearson, $\alpha = 0{,}05$) :
+\begin{itemize}
+  \item $H_0$ : la corrélation est nulle ;
+  \item $H_1$ : la corrélation est non nulle.
+\end{itemize}
+
+La corrélation vaut \textbf{0,47} avec une p-value très inférieure à 0,05 : on rejette $H_0$. Les rendements sont significativement liés, mais de façon modérée : une large part des variations est propre au titre.
+
+Le \textbf{bêta}, pente de la régression des rendements de l'action sur ceux du DAX, vaut \textbf{1,40} :
+\[
+\beta = \frac{\mathrm{Cov}(r_{\text{action}},\, r_{\text{DAX}})}{\mathrm{Var}(r_{\text{DAX}})} = 1{,}40
+\]
+Quand le DAX varie de 1\,\%, Siemens Energy varie en moyenne de 1,4\,\% : le titre amplifie les mouvements du marché.
+
+% =====================================================================
+\section{Indicateurs de volatilité}
+
+\subsection{Méthode}
+
+Pour chaque séance $t$, la volatilité annualisée est l'écart-type des 20 derniers rendements, multiplié par la racine du nombre de séances dans une année :
+\[
+\sigma_t = \sqrt{252}\;\times\;\mathrm{écart\text{-}type}\left(r_{t-19}, \dots, r_t\right)
+\]
+La fenêtre de 20 séances correspond à environ un mois de bourse. Le facteur $\sqrt{252}$ convertit une volatilité journalière en volatilité annuelle, l'unité utilisée par les gérants.
+
+Pour situer la volatilité actuelle, on calcule son \textbf{percentile} : la part des séances passées où la volatilité était plus basse. Le niveau en découle :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Percentile} & \textbf{Niveau} & \textbf{Seuil de volatilité} \\
+\midrule
+moins de 75 & Normal & moins de 51\,\% \\
+de 75 à 89 & Élevé & 51\,\% à 78\,\% \\
+de 90 à 94 & Élevé, proche d'Extrême & \\
+95 et plus & Extrême & 78\,\% et plus \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Évolution de la volatilité}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{04_volatilite.png}
+\caption{Volatilité sur 20 séances de Siemens Energy et du DAX, avec les seuils P75 et P95}
+\end{figure}
+
+En temps normal, la volatilité de Siemens Energy se situe autour de \textbf{41\,\%} (médiane), contre environ 15 à 20\,\% pour le DAX. Plusieurs épisodes dépassent le seuil Extrême :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llrr}
+\toprule
+\textbf{Début} & \textbf{Fin} & \textbf{Séances} & \textbf{Pic} \\
+\midrule
+23/06/2023 & 20/07/2023 & 20 & 140\,\% \\
+26/10/2023 & 24/11/2023 & 22 & 160\,\% \\
+27/01/2025 & 21/02/2025 & 20 & 99\,\% \\
+10/03/2025 & 25/03/2025 & 12 & 88\,\% \\
+31/03/2025 & 31/03/2025 & 1 & 78\,\% \\
+24/11/2026 & 26/11/2026 & 3 & 80\,\% \\
+\bottomrule
+\end{tabular}
+\caption*{Épisodes de volatilité au-dessus du 95\textsuperscript{e} percentile}
+\end{table}
+
+Les deux plus forts épisodes suivent les chutes du 23/06/2023 et du 26/10/2023 : l'indicateur réagit bien aux événements connus. La volatilité reste élevée pendant environ 20 séances après chaque choc, le temps que la séance extrême sorte de la fenêtre de calcul.
+
+\subsection{Situation actuelle}
+
+Au 27/11/2026, la volatilité est de \textbf{77\,\%} :
+\begin{itemize}
+  \item plus haute que \textbf{94\,\%} des séances depuis 2020 : niveau \textbf{Élevé, proche d'Extrême} ;
+  \item \textbf{1,9 fois} sa valeur habituelle (41\,\%) ;
+  \item \textbf{3,3 fois} celle du DAX (23\,\%).
+\end{itemize}
+Le marché restant relativement calme, l'agitation actuelle est \textbf{propre au titre}. Pour le gérant, cela peut justifier de réduire la taille de la position ou de suivre de près les prochaines publications de l'entreprise.
+
+% =====================================================================
+\section{Le dashboard}
+
+\subsection{Architecture}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Composant} & \textbf{Rôle} & \textbf{Technologies} \\
+\midrule
+Données & Téléchargement, secours CSV, contrôle qualité & pandas, yfinance \\
+Calculs & Rendements, volatilité, percentile, niveau, bêta & pandas, NumPy \\
+API & Route \texttt{GET /api/volatilite} & FastAPI \\
+Interface & Indicateurs, graphiques, tableaux & React, Vite, Recharts \\
+Tests & Vérification des calculs et du mode secours & pytest \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les mêmes fonctions de calcul servent à l'analyse et à l'API : les chiffres affichés sont identiques à ceux de ce rapport.
+
+\textbf{Robustesse.} Chaque téléchargement réussi est sauvegardé dans un fichier CSV. Si Yahoo Finance ne répond pas, l'API utilise cette sauvegarde et le signale dans le dashboard ; sans aucune donnée disponible, elle renvoie une erreur 503 avec un message explicite.
+
+\subsection{Interface}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{dashboard_clair.png}
+\caption{Dashboard : indicateurs clés, volatilité, cours, épisodes extrêmes et qualité des données}
+\end{figure}
+
+Le dashboard présente, de haut en bas : le cours et sa variation du jour ; une ligne d'indicateurs clés (volatilité, percentile, niveau, médiane, volatilité du DAX, bêta, corrélation) ; une phrase de synthèse ; le graphique de volatilité avec les seuils et les épisodes extrêmes ; le cours de l'action ; le tableau des épisodes au-dessus du P95 et le contrôle qualité des données. L'utilisateur peut choisir la période affichée et basculer en mode sombre.
+
+% =====================================================================
+\section{Limites et pistes d'amélioration}
+
+\begin{itemize}
+  \item \textbf{Fenêtre de 20 séances} : réactive mais bruitée. Une fenêtre plus longue (60 séances) serait plus stable mais plus lente à signaler un changement ; afficher les deux serait une amélioration utile.
+  \item \textbf{Seuils relatifs} : les percentiles dépendent de la période d'historique retenue (depuis 2020).
+  \item \textbf{Volatilité historique} : elle décrit le passé récent et ne constitue pas une prévision. Une volatilité implicite, issue des prix des options, donnerait la vision du marché sur l'avenir.
+  \item \textbf{Un seul titre} : l'outil pourrait permettre de choisir l'action étudiée et de comparer plusieurs titres d'un portefeuille.
+  \item \textbf{Source des données} : une source professionnelle serait préférable en production.
+\end{itemize}
+
+\end{document}

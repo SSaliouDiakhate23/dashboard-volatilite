@@ -35,7 +35,7 @@ La volatilité actuelle est 3,3 fois celle du DAX : la période agitée est **pr
 
 ## Démarche
 
-L'analyse complète est dans [`notebooks/01_analyse_volatilite.ipynb`](notebooks/01_analyse_volatilite.ipynb) :
+Le rapport complet est disponible dans [`docs/rapport.pdf`](docs/rapport.pdf). L'analyse est détaillée dans [`notebooks/01_analyse_volatilite.ipynb`](notebooks/01_analyse_volatilite.ipynb) :
 
 1. **Analyse de fond** : définitions, présentation du titre, source et limites des données.
 2. **Analyse de forme** : types, valeurs manquantes, doublons, continuité des dates.
